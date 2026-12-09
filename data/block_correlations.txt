@@ -1,0 +1,25 @@
+# alternating tapered blocks, 16 blocks of length r, a_k = k^(-1-alpha), c = 0
+# columns: r  separation  alpha  corr  scaled  (scaled = corr, corr*log r, corr*r for alpha = 1, 2, 3)
+   16     7 1 0.14137233 0.141372
+   16     7 2 0.0287091864 0.079599
+   16     7 3 0.00348306484 0.055729
+#   r=16: max relative FFT/direct discrepancy of D(k) on the overlap range: 2.37e-16
+#   r=16 dense-matrix check alpha=1: 0.141372329527 vs 0.141372329527
+#   r=16 dense-matrix check alpha=2: 0.0287091863573 vs 0.0287091863573
+#   r=16 dense-matrix check alpha=3: 0.00348306483664 vs 0.00348306483664
+   64    19 1 0.168824069 0.168824
+   64    19 2 0.0234157875 0.097384
+   64    19 3 0.00107386886 0.068728
+#   r=64: max relative FFT/direct discrepancy of D(k) on the overlap range: 4.41e-16
+  256    67 1 0.174617023 0.174617
+  256    67 2 0.0175375823 0.097249
+  256    67 3 0.000275801756 0.070605
+#   r=256: max relative FFT/direct discrepancy of D(k) on the overlap range: 3.05e-15
+ 1024   259 1 0.175911798 0.175912
+ 1024   259 2 0.0136260876 0.094449
+ 1024   259 3 6.89803048e-05 0.070636
+#   r=1024: max relative FFT/direct discrepancy of D(k) on the overlap range: 4.90e-16
+ 4096  1027 1 0.176221012 0.176221
+ 4096  1027 2 0.0110568176 0.091968
+ 4096  1027 3 1.72194114e-05 0.070531
+#   r=4096: max relative FFT/direct discrepancy of D(k) on the overlap range: 2.74e-15

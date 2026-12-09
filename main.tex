@@ -1,0 +1,530 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title[Interlaced $\rho^*$-mixing rates with nonpositive covariances]{Interlaced $\rho^*$-mixing rates for stationary Gaussian sequences with nonpositive covariances}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Let $X$ be a stationary Gaussian sequence whose covariances $\gamma(k)$ are nonpositive for $k\ge1$. Write $a_k=-\gamma(k)$, $A(r)=\sum_{k\ge r}a_k$, $V(r)=\sum_{k\le r}k^2a_k$, and let $c\ge0$ be the value at $0$ of the spectral density, which is continuous. We prove that the interlaced maximal correlation coefficient satisfies $\rho^*(n)\ge2^{-15}\sup_{r\ge64n}r^2A(r)/(cr^2+V(r)+r^2A(r))$ for every $n$, that $\rho^*(n)\le2A(n)/c$ if $c>0$, and that $\rho^*(n)\le C\sup_{r\ge n}r^2A(r)/V(r)$ if $c=0$ and $r^2A(r)/V(r)\to0$, with $C$ depending on the sequence $(a_k)$. Consequently $X$ is $\rho^*$-mixing if and only if $c>0$, or $c=0$ and $V(2r)/V(r)\to1$; the latter says that the symmetric law with masses proportional to $a_k$ at $\pm k$ lies in the domain of attraction of the normal law. The qualitative criterion is a special case of a recent criterion of Zhao for Bradley's Question~9. The bounds give $\rho^*(n)\asymp1/\log n$ for $a_k=k^{-3}$, whose spectral density behaves like $\theta^2\log(1/|\theta|)$ at $0$, and $\rho^*(n)\asymp n^{2-\alpha}$ for $a_k=k^{-1-\alpha}$, $\alpha>2$. The upper and lower bounds differ by the dilation $n\mapsto64n$; this does not affect polynomial or logarithmic rates, but for some lacunary weights the two bounds are not comparable. The proofs use a random coloring of tapered blocks and a weighted discrete Hardy inequality.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $X=(X_k)_{k\in\mathbb Z}$ be a real stationary Gaussian sequence. For $\sigma$-fields $\mathcal A,\mathcal B$ let $\rho(\mathcal A,\mathcal B)$ be the supremum of $|\operatorname{Corr}(\xi,\zeta)|$ over real square-integrable $\xi$, $\zeta$ of positive variance that are $\mathcal A$- and $\mathcal B$-measurable, and let
+\[
+ \rho^*(n)=\sup\rho\big(\sigma(X_k,k\in S),\sigma(X_k,k\in T)\big),\qquad n\ge1,
+\]
+the supremum being over nonempty disjoint $S,T\subset\mathbb Z$ with $\operatorname{dist}(S,T)=\min_{s\in S,t\in T}|s-t|\ge n$; the sets may be interlaced. This is Bradley's interlaced maximal correlation coefficient~\cite[(1.4), (2.7), (2.9)]{Bra05}, and $X$ is $\rho^*$-mixing if $\rho^*(n)\to0$. Bradley asked~\cite[Section~7, Question~9]{Bra05}: \emph{what condition on a spectral density is necessary and sufficient for a stationary Gaussian sequence to be $\rho^*$-mixing?} A continuous positive spectral density suffices, by results of Rosenblatt, Bradley, Moore and Utev collected in~\cite[Theorem~6.5 and the remark after Theorem~7.1]{Bra05}; continuity of the density is necessary~\cite[Theorem~6.3 and the observations following (6.8)]{Bra05}. The question concerns the zeros of the density.
+
+We consider sequences with nonpositive covariances,
+\[
+ \gamma(k)=\operatorname{Cov}(X_k,X_0)\le0\qquad(k\ge1),\qquad\gamma(0)>0,
+\]
+and put
+\[
+ a_k=-\gamma(k)\ (k\ge1),\qquad A(r)=\sum_{k\ge r}a_k,\qquad V(r)=\sum_{k=1}^rk^2a_k,\qquad c=\gamma(0)-2\sum_{k\ge1}a_k .
+\]
+By Lemma~\ref{lem:spectral} the series converges, $c\ge0$, and $X$ has the continuous spectral density $f(\theta)=c+2\sum_{k\ge1}a_k(1-\cos k\theta)$ (normalization $\gamma(k)=\int_{-\pi}^{\pi}f(\theta)e^{-ik\theta}\frac{d\theta}{2\pi}$), so $c=f(0)$. Conversely every $c\ge0$ and every summable nonnegative sequence $(a_k)$, not all zero if $c=0$, arise in this way. For $r\ge1$ let
+\[
+ \varepsilon(r)=\frac{r^2A(r)}{V(r)}\in[0,\infty]\qquad\text{and}\qquad\eta(n)=\sup_{r\ge n}\varepsilon(r),
+\]
+with $\varepsilon(r)=\infty$ if $V(r)=0$; note $r^2A(r)/(V(r)+r^2A(r))=\varepsilon(r)/(1+\varepsilon(r))$, read as $1$ when $\varepsilon(r)=\infty$.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a real stationary Gaussian sequence with $\gamma(0)>0$ and $\gamma(k)\le0$ for all $k\ge1$, and let $a_k,A,V,c,\eta$ be as above.
+\begin{enumerate}
+\item[(i)] For every $n\ge1$,
+\[
+ \rho^*(n)\ \ge\ 2^{-15}\sup_{r\ge64n}\frac{r^2A(r)}{cr^2+V(r)+r^2A(r)} .
+\]
+\item[(ii)] If $c>0$, then $\rho^*(n)\le 2A(n)/c$ for every $n\ge1$.
+\item[(iii)] If $c=0$ and $r^2A(r)/V(r)\to0$ as $r\to\infty$, there is a constant $C<\infty$ depending only on the sequence $(a_k)$ such that
+\[
+ \rho^*(n)\ \le\ C\,\eta(n)=C\sup_{r\ge n}\frac{r^2A(r)}{V(r)}
+\]
+for every $n\ge1$ (trivially if $V(n)=0$, when $\eta(n)=\infty$).
+\end{enumerate}
+\end{theorem}
+
+In (i) the denominator is positive: if $c=0$ some $a_k$ is positive, hence $V(r)+r^2A(r)>0$ for every $r$. For $c=0$, part (i) reads $\rho^*(n)\ge2^{-15}\eta(64n)/(1+\eta(64n))$, since $x\mapsto x/(1+x)$ is increasing.
+
+\begin{corollary}\label{cor:char}
+In the setting of Theorem~\ref{thm:main}, the following are equivalent:
+\begin{enumerate}
+\item[(a)] $X$ is $\rho^*$-mixing;
+\item[(b)] $c>0$, or $c=0$ and $r^2A(r)/V(r)\to0$;
+\item[(c)] $c>0$, or $c=0$ and $V(2r)/V(r)\to1$.
+\end{enumerate}
+If $c=0$, condition (c) says that the symmetric law $\mu_a$ on $\mathbb Z\setminus\{0\}$ with $\mu_a(\{k\})=\mu_a(\{-k\})=a_k/(2\sum_ja_j)$ belongs to the domain of attraction of the normal law, since its truncated second moment $x\mapsto\sum_{k\le x}k^2a_k/\sum_ja_j$ is then slowly varying~\cite[Theorem~XVII.5.2]{Fel71}, \cite[Theorem~7.2]{Jan11}.
+\end{corollary}
+
+For $c=0$, condition (b) can also be read off the spectral density: it holds if and only if $x\mapsto x^2f(1/x)$ is slowly varying as $x\to\infty$, that is, $f(\theta)/\theta^2$ is slowly varying in $1/\theta$ at $0$ (see Section~\ref{sec:examples}).
+
+Since $\eta(64n)/(1+\eta(64n))\ge\eta(64n)/2$ once $\eta(64n)\le1$, Theorem~\ref{thm:main} gives, for $c=0$ under the tail condition, $2^{-16}\eta(64n)\le\rho^*(n)\le C\eta(n)$ for all large $n$. The dilation by $64$ does not affect rates that change by a bounded factor under dilation:
+
+\begin{corollary}\label{cor:rates}
+In the setting of Theorem~\ref{thm:main} let $c=0$ and $\beta>0$. Then $\rho^*(n)=O(n^{-\beta})$ if and only if $\eta(n)=O(n^{-\beta})$; $\rho^*(n)=O((\log n)^{-\beta})$ if and only if $\eta(n)=O((\log n)^{-\beta})$; and $\sum_{j\ge0}\rho^*(2^j)<\infty$ if and only if $\sum_{j\ge0}\eta(2^j)<\infty$.
+\end{corollary}
+
+\begin{proposition}\label{prop:examples}
+Let $c=0$.
+\begin{enumerate}
+\item[(a)] If $a_k=k^{-3}$ (so $\gamma(0)=2\zeta(3)$), there are constants $0<c_1\le C_1$ with $c_1/\log(n+1)\le\rho^*(n)\le C_1/\log(n+1)$ for all $n\ge1$, and
+\[
+ f(\theta)=\theta^2\big(\log(1/|\theta|)+\tfrac32\big)+\tfrac{1}{144}\theta^4+O(\theta^6)\qquad(\theta\to0).
+\]
+In particular $f$ is not of the form $|P(e^{i\theta})|^2g(\theta)$ with $P$ a polynomial and $g$ continuous and strictly positive (it is, as it must be, of the form $|P|^2\exp(u+\tilde v)$ of~\cite[Theorem~7.1(1)]{Bra05}, since $X$ is $\rho^*$-mixing and hence $\rho$-mixing).
+\item[(b)] If $a_k=k^{-1-\alpha}$ with $0<\alpha<2$, then $\rho^*(n)\ge2^{-15}(2-\alpha)/(2-\alpha+\alpha(3-\alpha))$ for all $n$, and $X$ is not $\rho^*$-mixing.
+\item[(c)] If $a_k=k^{-1-\alpha}$ with $\alpha>2$, there are constants $0<c_2\le C_2$ with $c_2n^{2-\alpha}\le\rho^*(n)\le C_2n^{2-\alpha}$ for all $n\ge1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}\label{rem:dilation}
+The two bounds of Theorem~\ref{thm:main} are comparable when $\eta(64n)\ge\kappa\,\eta(n)$ for some $\kappa>0$ and all large $n$, for instance when $A$ and $V$ are regularly varying. They are not comparable in general. Let $a_{64^j}=64^{-2j}2^{-2^j}$ for $j\ge0$ and $a_k=0$ for all other $k$, and $c=0$. Then $\frac12\le V(r)<1$ for all $r\ge1$, $\varepsilon(64^j)\ge64^{2j}a_{64^j}\ge2^{-2^j}$, and for $64^j<r\le64^{j+1}$
+\[
+ r^2A(r)\le\sum_{i\ge j+1}64^{2(j+1)-2i}2^{-2^i}\le\tfrac{4096}{4095}\,2^{-2^{j+1}},
+\]
+so that $\varepsilon(r)\to0$ and $\eta(64^{j+1})\le3\cdot2^{-2^{j+1}}$. At $n=64^j$ the upper bound of Theorem~\ref{thm:main}(iii) is at least $C2^{-2^j}$ and the lower bound of (i) is at most $3\cdot2^{-15}2^{-2^{j+1}}$; their ratio tends to infinity. Neither is of the right order. Lemma~\ref{lem:linear} with $u=\delta_0$, $v=\delta_n$ gives $\rho^*(n)\ge a_n/\gamma(0)$ for every weight sequence, so $\rho^*(64^j)\ge64^{-2j}2^{-2^j}/\gamma(0)$, and the ratio of this to the lower bound of (i) tends to infinity. Conversely, let $u,v$ be as in Lemma~\ref{lem:linear}, with supports $S,T$ and $\operatorname{dist}(S,T)\ge n=64^j$, $j\ge1$. Then every $i\in S$ with $i\pm n\in T$ has $u_{i\pm1}=0$, so the lag-$n$ part of $B_a(u,v)$ is at most $(a_n/a_1)\sqrt{Q_a(u)Q_a(v)}$. The lags $\ge64n$ are handled as in Step~2 of the proof of Theorem~\ref{thm:main}(iii), using $V(64n)\le2V(d_i)$. Together these give $\rho^*(64^j)\le2a_{64^j}+12C_HC_f\,2^{-2^{j+1}}$, where $C_f$ is the constant of Lemma~\ref{lem:compare} for these weights and $C_H$ that of Lemma~\ref{lem:hardy} for the associated weights $b$ of Section~\ref{sec:upper}. Hence $\rho^*(64^j)\asymp64^{-2j}2^{-2^j}$, and along $n=64^j$ both $\rho^*(n)/\eta(n)\to0$ and $\rho^*(n)/\eta(64n)\to\infty$. The proof is given in full in Section~\ref{sec:examples}.
+\end{remark}
+
+\subsection*{Prior work}
+The question is Question~9 of Bradley's survey~\cite[Section~7]{Bra05}. There, (7.1) records that for Gaussian sequences $\rho^*(n)$ equals the interlaced linear coefficient $r^*(n)$, by a theorem of Kolmogorov and Rozanov~\cite[Theorem~1]{KR60}; Theorem~6.5 states that a continuous positive density is equivalent to $r^*(1)<1$ and $r^*(n)\to0$; Theorem~6.4 (Moore) shows that $r^*(1)<1$ exactly when the density is bounded between two positive constants, so $\rho^*(1)=1$ in our class when $c=0$; and Question~8 is the linear analogue of Question~9. Do\v{s}l\'a and And\v{e}l~\cite{DA10} studied weakly stationary processes with nonpositive autocorrelations: they record that such a sequence is a correlation sequence exactly when $\sum_{k\ge1}\gamma(k)\ge-\gamma(0)/2$~\cite[Section~1]{DA10}, show that the spectral density is continuous and vanishes at $0$ exactly when equality holds~\cite[Proposition~2.1]{DA10}, and that $\int\log f>-\infty$~\cite[Theorem~2.2]{DA10}; they do not consider mixing coefficients. Zhao~\cite[Theorem~18.3]{Zha26a} (version~7, 24 November 2026; Theorem~20.3 in version~8, 1 December 2026) and~\cite[Theorem~1]{Zha26b} (7 December 2026) state a complete answer to Questions~8 and~9: $r^*(n)\to0$ if and only if the spectral measure has a continuous density with finitely many zeros, at each of which $f(\theta_j+u)\sim|u|^{2k_j}L_j(1/|u|)$ for an integer $k_j\ge1$ and a positive slowly varying $L_j$. Zhao also identifies the first $n$ with $r^*(n)<1$ and compares $r^*$ for densities with bounded ratio~\cite[Theorem~20.1 and its proof; Theorem~18.1 in version~7]{Zha26a}, and Zhao multiplies test polynomials by a fixed polynomial to shift separations~\cite[(3)]{Zha26b}. Both items are preprints that have not been refereed, and neither gives rates. Within our class the tail condition implies Zhao's condition with $k_j=1$ at every zero (Lemma~\ref{lem:asymp}), so the implication (b)$\Rightarrow$(a) of Corollary~\ref{cor:char} also follows from Zhao's theorem. Since $f_a=2(\sum_ja_j)(1-\hat\mu_a)$, where $\hat\mu_a(\theta)=\sum_k\mu_a(\{k\})e^{ik\theta}$ is the characteristic function of $\mu_a$, the implication (a)$\Rightarrow$(b) also follows from Zhao's theorem together with the classical Tauberian correspondence between $1-\hat\mu_a$ near $0$ and the truncated second moment of $\mu_a$~\cite[Theorem~5]{Pit68} (see also~\cite[Chapter~8]{BGT87}); Theorem~\ref{thm:main}(i) gives a quantitative version. The criterion in Corollary~\ref{cor:char}(c) is the classical condition of Feller for the domain of attraction of the normal law~\cite[Section~XVII.5]{Fel71}, see~\cite[Theorem~7.2]{Jan11}.
+
+\subsection*{What is new}
+The qualitative equivalence (a)$\Leftrightarrow$(b) of Corollary~\ref{cor:char} is a special case of Zhao's criterion, and the case $c>0$ is in Bradley's survey. New here are:
+\begin{itemize}
+\item the two-sided quantitative bounds of Theorem~\ref{thm:main}, with an absolute constant and an explicit dilation in the lower bound (the proof uses $64$; $16$ suffices) and a constant depending only on the weights in the upper bound;
+\item a proof of the criterion through the covariances themselves, without asymptotics of $f$ (the equivalence of the tail condition with slow variation of $V$ and with the domain of attraction of the normal law is classical);
+\item the rate statements of Corollary~\ref{cor:rates} and Proposition~\ref{prop:examples}, among them $\rho^*(n)\asymp1/\log n$ for $a_k=k^{-3}$;
+\item the lacunary example of Remark~\ref{rem:dilation}, where neither bound is sharp;
+\item an elementary self-contained proof of both directions within the class, by random coloring of tapered blocks for the lower bound and by a weighted discrete Hardy inequality, proved by folding intervals onto cycles, for the upper bound.
+\end{itemize}
+
+The paper is organized as follows. Section~\ref{sec:prelim} reduces $\rho^*$ to quadratic forms and relates the tail condition to slow variation. Section~\ref{sec:lower} proves parts (i) and (ii) of Theorem~\ref{thm:main}, Section~\ref{sec:hardy} proves the Hardy inequality for nonincreasing weights, and Section~\ref{sec:upper} removes monotonicity and proves part (iii) and the corollaries. Section~\ref{sec:examples} treats the examples and the relation to Zhao's criterion.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Let $\ell_0$ be the space of finitely supported real sequences $u=(u_i)_{i\in\mathbb Z}$, with $\|u\|^2=\sum_iu_i^2$ and support $\operatorname{supp}u$. For nonnegative summable weights $a=(a_k)_{k\ge1}$, set $a_0=0$ and, for $u,v\in\ell_0$,
+\[
+ Q_a(u)=\sum_{k\ge1}a_k\sum_{i\in\mathbb Z}(u_{i+k}-u_i)^2=\sum_{i<j}a_{j-i}(u_j-u_i)^2,\qquad B_a(u,v)=\sum_{i,j\in\mathbb Z}a_{|i-j|}u_iv_j .
+\]
+For an interval $I$ of integers let $Q_{a,I}(u)=\sum_{i<j,\ i,j\in I}a_{j-i}(u_j-u_i)^2\le Q_a(u)$. We write $A_a,V_a,\varepsilon_a,\eta_a$ when the weights must be indicated, and $f_a(\theta)=2\sum_ka_k(1-\cos k\theta)$. With $\hat u(\theta)=\sum_ju_je^{ij\theta}$, Parseval's identity gives $\sum_i(u_{i+k}-u_i)^2=\int_{-\pi}^{\pi}|\hat u|^2\,2(1-\cos k\theta)\frac{d\theta}{2\pi}$, hence
+\begin{equation}\label{eq:Qfourier}
+ Q_a(u)=\int_{-\pi}^{\pi}|\hat u(\theta)|^2f_a(\theta)\,\frac{d\theta}{2\pi}.
+\end{equation}
+
+\begin{lemma}\label{lem:spectral}
+Let $\gamma$ be as in Theorem~\ref{thm:main}. Then:
+\begin{enumerate}
+\item[(a)] $\sum_{k\ge1}a_k\le\gamma(0)/2$, so $c\ge0$, and $X$ has the continuous spectral density $f=c+f_a$, with $f(0)=c$.
+\item[(b)] For $u\in\ell_0$, $\Var(\sum_iu_iX_i)=c\|u\|^2+Q_a(u)$, and this is positive if $u\ne0$. If $u,v\in\ell_0$ have disjoint supports, $\operatorname{Cov}(\sum_iu_iX_i,\sum_jv_jX_j)=-B_a(u,v)$.
+\item[(c)] Conversely, for $c\ge0$ and nonnegative summable $(a_k)$ with $c+\sum a_k>0$, the sequence $\gamma(0)=c+2\sum_ka_k$, $\gamma(\pm k)=-a_k$ is the covariance of a stationary Gaussian sequence.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $N\ge1$, $0\le N^{-1}\Var(\sum_{i=1}^NX_i)=\gamma(0)-2\sum_{k<N}(1-k/N)a_k$, and monotone convergence as $N\to\infty$ gives $\sum_ka_k\le\gamma(0)/2$. Hence $\gamma$ is absolutely summable, $f(\theta)=\sum_k\gamma(k)e^{ik\theta}=\gamma(0)-2\sum_ka_k\cos k\theta=c+f_a(\theta)$ is continuous, and its Fourier coefficients are $\gamma(k)$, so it is the spectral density. This is also~\cite[Proposition~2.1]{DA10}.
+(b) Since $\gamma(0)=c+2\sum_ka_k$,
+\[
+ \sum_{i,j}\gamma(i-j)u_iu_j=c\|u\|^2+\sum_{k\ge1}a_k\Big(2\|u\|^2-2\sum_iu_iu_{i+k}\Big)=c\|u\|^2+Q_a(u).
+\]
+If $c=0$ some $a_k$ is positive (as $\gamma(0)>0$), and $Q_a(u)=0$ forces $u_{i+k}=u_i$ for all $i$, so the finitely supported $u$ vanishes. The covariance formula is immediate since $\gamma(i-j)=-a_{|i-j|}$ for $i\ne j$.
+(c) For $u\in\ell_0$, $\sum_{i,j}\gamma(i-j)u_iu_j=\int|\hat u|^2(c+f_a)\frac{d\theta}{2\pi}\ge0$, so $\gamma$ is positive semidefinite, and a centered Gaussian sequence with this covariance exists.
+\end{proof}
+
+\begin{lemma}\label{lem:linear}
+In the setting of Theorem~\ref{thm:main}, for every $n\ge1$,
+\[
+ \rho^*(n)=\sup\Big\{\frac{|B_a(u,v)|}{\sqrt{(c\|u\|^2+Q_a(u))(c\|v\|^2+Q_a(v))}}:\ u,v\in\ell_0\setminus\{0\},\ \operatorname{dist}(\operatorname{supp}u,\operatorname{supp}v)\ge n\Big\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Subtracting the mean does not change the $\sigma$-fields, so let $X$ be centered. For a set $S\subset\mathbb Z$ let $H_S$ be the closed real linear span of $\{X_k:k\in S\}$ in $L^2$. By the theorem of Kolmogorov and Rozanov~\cite[Theorem~1]{KR60}, as recorded in~\cite[(7.1)]{Bra05}, $\rho(\sigma(X_k,k\in S),\sigma(X_k,k\in T))$ is the supremum of $|\operatorname{Corr}(\xi,\zeta)|$ over nonzero $\xi\in H_S$, $\zeta\in H_T$. Finite linear combinations are dense in $H_S$ and $H_T$, and the correlation is continuous away from $0$, so it suffices to take $\xi=\sum_{i}u_iX_i$, $\zeta=\sum_jv_jX_j$ with $u,v\in\ell_0$ supported in $S$ and $T$. By Lemma~\ref{lem:spectral}(b) their variances are positive and the correlation is $-B_a(u,v)$ divided by the square roots of $c\|u\|^2+Q_a(u)$ and $c\|v\|^2+Q_a(v)$. Every pair $u,v$ with $\operatorname{dist}(\operatorname{supp}u,\operatorname{supp}v)\ge n$ arises with $S=\operatorname{supp}u$, $T=\operatorname{supp}v$.
+\end{proof}
+
+\begin{remark}\label{rem:linear}
+The proofs below use only Lemma~\ref{lem:linear}, so Theorem~\ref{thm:main} and Corollaries~\ref{cor:char} and~\ref{cor:rates} hold verbatim for the interlaced linear coefficient $r^*(n)$ of~\cite[(6.7)]{Bra05} of any real weakly stationary sequence with these covariances. The coefficient $r^*(n)$ allows complex coefficients, but for a real positive definite matrix $\Gamma$ the norm of $\Gamma_{SS}^{-1/2}\Gamma_{ST}\Gamma_{TT}^{-1/2}$ is the same over $\mathbb R$ and $\mathbb C$, so the supremum in Lemma~\ref{lem:linear} is unchanged.
+\end{remark}
+
+\begin{lemma}\label{lem:sv}
+Let $a\ge0$ be summable and not identically zero.
+\begin{enumerate}
+\item[(a)] For every integer $B\ge1$ and every $r$ with $V(r)>0$, $V(Br)\le(1+B^2\varepsilon(r))V(r)$.
+\item[(b)] $\varepsilon(r)\to0$ if and only if $V(2r)/V(r)\to1$ (with $V(r)>0$ for large $r$). In that case $V(Br)/V(r)\to1$ for every integer $B\ge1$, and the function $x\mapsto V(\lfloor x\rfloor)$ is slowly varying on $[1,\infty)$.
+\item[(c)] If $\varepsilon(r)\to0$ and $a_1>0$, there is $C_V<\infty$ with
+\begin{equation}\label{eq:doubling}
+ V(R)\le C_V\,(R/r)^{1/2}\,V(r)\qquad\text{for all integers }R\ge r\ge1 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $V(Br)-V(r)=\sum_{r<k\le Br}k^2a_k\le(Br)^2A(r)=B^2\varepsilon(r)V(r)$.
+
+(b) Since $\varepsilon(r)=r^2\Pb(|Y|\ge r)/E[Y^2;|Y|\le r]$ for $Y$ with the law $\mu_a$ of Corollary~\ref{cor:char}, the equivalence in (b) is the classical equivalence of the two forms of Feller's criterion~\cite[Sections~VIII.9 and XVII.5]{Fel71}; we include the short proof for completeness. If $\varepsilon(r)\to0$, then $V(r)>0$ for large $r$ and (a) gives $V(Br)/V(r)\to1$. Conversely suppose $V(2r)/V(r)\to1$. Then $\delta(m)=V(8m)/V(m)-1\to0$, and there is $r_*$ with $V(r)>0$ and $V(2r)\le\sqrt2\,V(r)$ for $r\ge r_*$; iterating, $V(2^jr)\le2^{j/2}V(r)$ for $r\ge r_*$, $j\ge0$. Let $r\ge2r_*+4$ and $m_j=\lfloor2^{j-1}r\rfloor$ for $j\ge0$. Then $r_*\le m_j<2^jr$ and $2^{j+1}r\le8m_j$. Splitting $k\ge r$ into the blocks $2^jr\le k<2^{j+1}r$,
+\[
+ r^2A(r)\le\sum_{j\ge0}4^{-j}\sum_{2^jr\le k<2^{j+1}r}k^2a_k\le\sum_{j\ge0}4^{-j}\big(V(8m_j)-V(m_j)\big)\le\sum_{j\ge0}4^{-j}\delta(m_j)V(2^jr),
+\]
+so $\varepsilon(r)\le\sum_{j\ge0}2^{-3j/2}\delta(m_j)$. Each term tends to $0$ as $r\to\infty$ (since $m_j\ge\lfloor r/2\rfloor$) and is at most $2^{-3j/2}(2^{3/2}-1)$, so $\varepsilon(r)\to0$ by dominated convergence. For slow variation, let $\lambda\ge1$ and $x\ge1$; with $p$ such that $2^p\ge2\lambda$ we have $\lfloor x\rfloor\le\lfloor\lambda x\rfloor\le2^p\lfloor x\rfloor$, so $1\le V(\lfloor\lambda x\rfloor)/V(\lfloor x\rfloor)\le V(2^p\lfloor x\rfloor)/V(\lfloor x\rfloor)\to1$; the case $\lambda<1$ follows by exchanging the roles of $x$ and $\lambda x$.
+
+(c) By (a) choose $r_0$ with $V(2r)\le\sqrt2V(r)$ for $r\ge r_0$. For $R\ge r\ge r_0$ let $m\ge0$ be least with $2^mr\ge R$; then $2^m<2R/r$ (or $m=0$) and $V(R)\le V(2^mr)\le2^{m/2}V(r)\le(2R/r)^{1/2}V(r)$. Since $V(r)\ge a_1>0$ for all $r$, the cases $r<r_0\le R$ and $r\le R<r_0$ follow from $V(R)\le(2R/r_0)^{1/2}V(r_0)$ and $V(R)\le V(r_0)$ respectively, and~\eqref{eq:doubling} holds with $C_V=\sqrt2\,V(r_0)/a_1$.
+\end{proof}
+
+\begin{proof}[Proof of the domain-of-attraction statement in Corollary~\ref{cor:char}]
+Let $Y$ have law $\mu_a$ and $S=\sum_ja_j$. Then $E[Y^2;|Y|\le x]=V(\lfloor x\rfloor)/S$, which by Lemma~\ref{lem:sv}(b) is slowly varying if and only if $V(2r)/V(r)\to1$. By Feller's theorem~\cite[Theorem~XVII.5.2]{Fel71}, in the form~\cite[Theorem~7.2 with $\alpha=2$]{Jan11}, a nondegenerate random variable is in the domain of attraction of the normal law if and only if its truncated second moment is slowly varying.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(i)]
+Fix $n\ge1$ and an integer $r\ge64n$, and let $b$ be an even positive integer. For $0\le j<r$ put $d_j=\min(j,r-1-j)$ and
+\[
+ h_j=\min\big(1,\max(0,32d_j/r-1)\big).
+\]
+Consider the $b$ consecutive blocks $\{mr,\dots,mr+r-1\}$, $0\le m<b$. Color each block red or blue independently with probability $\frac12$, and let $u_{mr+j}=h_j$ on red blocks and $v_{mr+j}=h_j$ on blue blocks, both sequences vanishing elsewhere. This device of independently colored blocks is also used by Zhao in the necessity part of his criterion~\cite[proof of (2)]{Zha26b}.
+
+\emph{Separation.} $h_j=0$ when $d_j\le r/32$. If $mr+j$ and $(m+1)r+j'$ carry nonzero values then $r-1-j>r/32$ and $j'>r/32$, so their distance $(r-1-j)+1+j'$ exceeds $r/16\ge4n$ (the argument only needs $r\ge16n$). Points in blocks farther apart are farther apart. Hence $\operatorname{dist}(\operatorname{supp}u,\operatorname{supp}v)\ge n$.
+
+\emph{Energy.} Since $|d_{j+1}-d_j|\le1$ and $h$ vanishes at both ends of each block, the sequences $u$ and $v$ take values in $[0,1]$ and satisfy $|u_{i+k}-u_i|\le\min(1,32k/r)$, and likewise for $v$. For each $k$ at most $2br$ indices $i$ have $u_{i+k}\ne u_i$, since $i$ or $i+k$ lies in the window $\{0,\dots,br-1\}$. Therefore, for every coloring,
+\[
+ Q_a(u)\le2br\Big(\sum_{k<r}a_k\frac{1024k^2}{r^2}+\sum_{k\ge r}a_k\Big)\le2048\,br\Big(\frac{V(r)}{r^2}+A(r)\Big),
+\]
+and $c\|u\|^2+Q_a(u)\le2048\,br\,(c+V(r)/r^2+A(r))$; the same holds for $v$.
+
+\emph{Cross term.} Every term of $B_a(u,v)$ is nonnegative. The plateau $P=\{j:h_j=1\}=\{j:d_j\ge r/16\}$ has complement of at most $2(r/16+1)\le r/4$ points, because $r\ge16$. Fix $k$ with $r\le k\le br/2$. For $0\le i<br/2$ the indices $i$ and $i+k$ lie in the window and in different blocks, so the probability that the block of $i$ is red and that of $i+k$ is blue is $\frac14$. Write $i=qr+p$ with $0\le p<r$. The map $p\mapsto p+k\bmod r$ is a bijection, so at least $r-2\cdot r/4=r/2$ residues $p$ have both $p\in P$ and $p+k\bmod r\in P$, and then $h$ equals $1$ at both $i$ and $i+k$. Summing over $q<b/2$,
+\[
+ \mathbb E\,B_a(u,v)\ge\sum_{r\le k\le br/2}a_k\cdot\frac14\cdot\frac b2\cdot\frac r2=\frac{br}{16}\sum_{r\le k\le br/2}a_k .
+\]
+Choose a coloring with $B_a(u,v)$ at least its mean. Then $u,v\ne0$ whenever the right side is positive, and Lemma~\ref{lem:linear} gives
+\[
+ \rho^*(n)\ge\frac{\sum_{r\le k\le br/2}a_k}{16\cdot2048\,(c+V(r)/r^2+A(r))}.
+\]
+Letting $b\to\infty$ and multiplying numerator and denominator by $r^2$ gives $\rho^*(n)\ge2^{-15}r^2A(r)/(cr^2+V(r)+r^2A(r))$, and we take the supremum over $r\ge64n$. No monotonicity of $(a_k)$ was used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(ii)]
+Let $u,v\in\ell_0$ be nonzero with supports $S,T$ at distance at least $n$. For $i\in S$, $\sum_{j\in T}a_{|i-j|}\le\sum_{|m|\ge n}a_{|m|}=2A(n)$, and symmetrically for $j\in T$. By the Cauchy--Schwarz inequality (Schur's test),
+\[
+ |B_a(u,v)|\le\Big(\sum_{i\in S,j\in T}a_{|i-j|}u_i^2\Big)^{1/2}\Big(\sum_{i\in S,j\in T}a_{|i-j|}v_j^2\Big)^{1/2}\le2A(n)\|u\|\|v\|,
+\]
+while $c\|u\|^2+Q_a(u)\ge c\|u\|^2$. Lemma~\ref{lem:linear} gives $\rho^*(n)\le2A(n)/c$.
+\end{proof}
+
+\section{A weighted Hardy inequality for nonincreasing weights}\label{sec:hardy}
+
+In this section $a$ is nonincreasing and summable, $a_1>0$, and $\varepsilon(r)\to0$; $C_V$ is the constant of~\eqref{eq:doubling}.
+
+\begin{lemma}[Interval Poincar\'e inequality]\label{lem:poincare}
+For every interval $I$ of $s\ge1$ consecutive integers and every real $u$ on $I$, with mean $u_I$,
+\[
+ \sum_{i\in I}(u_i-u_I)^2\le\sqrt2\,C_V\,\frac{s^2}{V(s)}\,Q_{a,I}(u).
+\]
+\end{lemma}
+
+\begin{proof}
+For $s=1$ both sides vanish; let $s\ge2$ and $I=\{1,\dots,s\}$. Fold the cycle $\mathbb Z_{2s}$ onto $I$ by $\phi(m)=\min(m+1,2s-m)$, $0\le m<2s$, and put $w_m=u_{\phi(m)}$, so that $w$ traverses $u$ forward and backward and every value is taken twice. The map $\phi$ is $1$-Lipschitz for the cyclic distance. Let
+\[
+ E(w)=\sum_{m\in\mathbb Z_{2s}}\sum_{k=1}^sa_k(w_{m+k}-w_m)^2 .
+\]
+For $1\le k\le s$ the images $i=\phi(m)$, $j=\phi(m+k)$ satisfy $|i-j|\le k$, so $a_k(w_{m+k}-w_m)^2\le a_{|i-j|}(u_j-u_i)^2$ if $i\ne j$, because $a$ is nonincreasing; the term vanishes if $i=j$. The pair $(m,m+k)$ with $1\le k\le s$ is determined by the ordered pair $(m,m+k\bmod 2s)$, and each ordered pair $(i,j)$ has at most four ordered preimages, so $E(w)\le4\sum_{i\ne j}a_{|i-j|}(u_j-u_i)^2=8Q_{a,I}(u)$.
+
+The discrete Fourier transform diagonalizes $E$: for the frequency $l\in\mathbb Z_{2s}$ the multiplier is $\lambda_l=\sum_{k=1}^sa_k\,2(1-\cos(\pi lk/s))$, and $\lambda_l=\lambda_{2s-l}$. For $1\le l\le s$ and $1\le k\le\lfloor s/l\rfloor$ we have $0<\pi lk/s\le\pi$, and $1-\cos z\ge2z^2/\pi^2$ on $[0,\pi]$, so
+\[
+ \lambda_l\ge\sum_{k\le\lfloor s/l\rfloor}4a_k\frac{l^2k^2}{s^2}=\frac{4l^2}{s^2}V(\lfloor s/l\rfloor)\ge\frac{4l^2}{s^2}\cdot\frac{V(s)}{C_V(2l)^{1/2}}\ge\frac{2\sqrt2}{C_V}\cdot\frac{V(s)}{s^2},
+\]
+using~\eqref{eq:doubling} with $s/\lfloor s/l\rfloor\le2l$. Since the mean of $w$ is $u_I$ and every value is taken twice,
+\[
+ 2\sum_{i\in I}(u_i-u_I)^2=\sum_m(w_m-u_I)^2\le\frac{E(w)}{\min_{l\ne0}\lambda_l}\le\frac{8\,C_V\,s^2}{2\sqrt2\,V(s)}\,Q_{a,I}(u).\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Weighted Hardy inequality]\label{lem:hardy}
+There is $C_H<\infty$ depending only on $C_V$ such that for every nonempty finite $T\subset\mathbb Z$ and every $u\in\ell_0$ vanishing on $T$, with $d_i=\operatorname{dist}(i,T)$,
+\[
+ \sum_{i\notin T}u_i^2\,\frac{V(d_i)}{d_i^2}\le C_H\,Q_a(u).
+\]
+\end{lemma}
+
+For $a_k=k^{-3}$ this is a Hardy inequality with weight $\log d/d^2$; for weights with $\sum k^2a_k<\infty$ it is of the type of the classical discrete Hardy inequality~\cite[Theorem~326]{HLP52}. The proof is a dyadic chaining from the nearest point of $T$.
+
+\begin{proof}
+Every $i\notin T$ lies in a gap $(t,t')$ between consecutive points of $T$ (with $t=-\infty$ or $t'=+\infty$ for the two unbounded components), and either $i-t\le t'-i$ or $t'-i\le i-t$. We bound the sum over the right half $R_t=\{i:t<i<t',\ i-t\le t'-i\}$ of a gap; left halves follow by reflection, and the halves cover the complement of $T$. On $R_t$, $d_i=i-t$.
+
+For $j\ge0$ let $r=2^j$, $I_j=\{t+r,\dots,t+2r-1\}$, $\mu_j$ the mean of $u$ on $I_j$, $\mu_{-1}=u_t=0$, and $w_j=V(2^j)/2^j$. Let $J$ be the set of $j$ with $I_j\cap R_t\ne\emptyset$; it is an initial segment of $\{0,1,2,\dots\}$. If $j\in J$ there is $i\in R_t$ with $i-t\ge r$, so $t'-t\ge2r$ and $I_j\subset(t,t')$. For $i\in I_j$, $V(d)/d^2\le V(2r)/r^2\le\sqrt2C_VV(r)/r^2$ with $d=i-t$, by~\eqref{eq:doubling}. Hence, by Lemma~\ref{lem:poincare},
+\[
+ \sum_{i\in I_j}u_i^2\frac{V(i-t)}{(i-t)^2}\le\sqrt2C_V\frac{V(r)}{r^2}\Big(2\sum_{i\in I_j}(u_i-\mu_j)^2+2r\mu_j^2\Big)\le2\sqrt2C_V\big(\sqrt2C_V\,Q_{a,I_j}(u)+w_j\mu_j^2\big).
+\]
+For $j\ge1$ in $J$ let $J_j=I_{j-1}\cup I_j$, an interval of $3r/2$ points inside $(t,t')$, with mean $u_{J_j}$. By the Cauchy--Schwarz inequality, $|\mu_j-u_{J_j}|^2\le r^{-1}\sum_{I_j}(u_i-u_{J_j})^2$ and $|\mu_{j-1}-u_{J_j}|^2\le2r^{-1}\sum_{I_{j-1}}(u_i-u_{J_j})^2$, so by Lemma~\ref{lem:poincare} and $V(3r/2)\ge V(r)$,
+\[
+ w_j|\mu_j-\mu_{j-1}|^2\le\frac{V(r)}{r}\cdot\frac6r\sum_{i\in J_j}(u_i-u_{J_j})^2\le\frac{27}{\sqrt2}\,C_V\,Q_{a,J_j}(u).
+\]
+For $j=0$, $w_0|\mu_0-\mu_{-1}|^2=a_1(u_{t+1}-u_t)^2$. By~\eqref{eq:doubling}, $w_j/w_l\le C_V2^{-(j-l)/2}$ for $j\ge l$. Writing $\mu_j=\sum_{l\le j}(\mu_l-\mu_{l-1})$,
+\[
+ \sqrt{w_j}\,|\mu_j|\le\sum_{0\le l\le j}\sqrt{C_V}\,2^{-(j-l)/4}\sqrt{w_l}\,|\mu_l-\mu_{l-1}|,
+\]
+and Young's inequality for the convolution of $\ell^1$ and $\ell^2$ sequences gives
+\[
+ \sum_{j\in J}w_j\mu_j^2\le\frac{C_V}{(1-2^{-1/4})^2}\sum_{l\in J}w_l|\mu_l-\mu_{l-1}|^2 .
+\]
+(All sums are finite since $u\in\ell_0$.) Combining, the sum over $R_t$ is at most a constant depending only on $C_V$ times
+\[
+ a_1(u_{t+1}-u_t)^2+\sum_{j\in J}Q_{a,I_j}(u)+\sum_{j\in J,\ j\ge1}Q_{a,J_j}(u).
+\]
+For fixed $t$ the $I_j$ are disjoint and each point lies in at most two $J_j$, so each pair $\{p,q\}$ is counted at most three times in the last two sums. All intervals used for $R_t$ lie in the gap $(t,t')$, which also serves the left half belonging to $t'$, so over all halves each pair is counted at most six times, and each edge $\{t,t+1\}$ or $\{t-1,t\}$ at most once. Summing over all halves bounds the left side of the lemma by a constant depending only on $C_V$ times $Q_a(u)$.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+To remove monotonicity we spread the weight $a_k$ of each lag $k$ over the shorter lags $j\le k$, in proportion to $j^2$. Let $S_2(k)=\sum_{j=1}^kj^2=k(k+1)(2k+1)/6$, so that $k^3/3\le S_2(k)\le k^3$, and for summable $a\ge0$ define
+\[
+ b_j=\sum_{k\ge j}a_k\frac{k^2}{S_2(k)}\qquad(j\ge1).
+\]
+
+\begin{lemma}\label{lem:surrogate}
+Let $a\ge0$ be summable and not identically zero. Then $b$ is nonincreasing, $b_1>0$, $\sum_jb_j\le3\sum_ka_k$, and for every $r\ge1$
+\[
+ A_b(r)\le3A_a(r),\qquad V_a(r)\le V_b(r)\le V_a(r)+3r^2A_a(r+1).
+\]
+In particular $\varepsilon_b\le3\varepsilon_a$, so $\varepsilon_a(r)\to0$ implies $\varepsilon_b(r)\to0$.
+\end{lemma}
+
+\begin{proof}
+Monotonicity and $b_1>0$ are clear. Exchanging sums, $\sum_{j\ge r}b_j=\sum_{k\ge r}a_kk^2(k-r+1)/S_2(k)\le\sum_{k\ge r}a_kk^3/S_2(k)\le3A_a(r)$, and $r=1$ gives the bound on $\sum b_j$. Similarly
+\[
+ V_b(r)=\sum_ka_k\frac{k^2S_2(\min(k,r))}{S_2(k)}=V_a(r)+\sum_{k>r}a_k\frac{k^2S_2(r)}{S_2(k)},
+\]
+and for $k>r$, $k^2S_2(r)/S_2(k)\le3r^3/k\le3r^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:compare}
+Let $a\ge0$ be summable, let the greatest common divisor of $\{k:a_k>0\}$ be $1$, and let $\varepsilon_a(r)\to0$. Then there is $C_f<\infty$ with $f_b\le C_ff_a$ on $[-\pi,\pi]$, hence $Q_b(u)\le C_fQ_a(u)$ for $u\in\ell_0$.
+\end{lemma}
+
+\begin{proof}
+If $f_a(\theta)=0$ then $k\theta\in2\pi\mathbb Z$ for every $k$ with $a_k>0$; finitely many such $k$ have greatest common divisor $1$, so by B\'ezout's identity $\theta\in2\pi\mathbb Z$. Thus the continuous function $f_a$ is bounded below by a positive constant on $\theta_0\le|\theta|\le\pi$ for each $\theta_0>0$, while $f_b\le4\sum_jb_j$. For $0<|\theta|\le\frac12$ let $R=\lfloor1/|\theta|\rfloor\ge1/(2|\theta|)$. Using $1-\cos z\ge2z^2/\pi^2$ on $[0,\pi]$ and $2(1-\cos z)\le z^2$,
+\[
+ f_a(\theta)\ge\frac4{\pi^2}\theta^2V_a(R),\qquad f_b(\theta)\le\theta^2V_b(R)+4A_b(R+1)\le\theta^2\big(V_a(R)+3R^2A_a(R)\big)+12A_a(R).
+\]
+Since $R^2A_a(R)=\varepsilon_a(R)V_a(R)$ and $A_a(R)\le4\theta^2\varepsilon_a(R)V_a(R)$, we get $f_b(\theta)\le\theta^2V_a(R)(1+51\varepsilon_a(R))$. Choose $\theta_0\le\frac12$ so small that $V_a(R)>0$ and $\varepsilon_a(R)\le1$ whenever $|\theta|\le\theta_0$; then $f_b\le13\pi^2f_a$ there. The last statement follows from~\eqref{eq:Qfourier}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(iii)]
+\emph{Step 1: the Hardy inequality for $a$ when the greatest common divisor of the support is $1$.} By Lemma~\ref{lem:surrogate}, $b$ is nonincreasing with $b_1>0$ and $\varepsilon_b\to0$, so Lemma~\ref{lem:sv}(c) and Lemma~\ref{lem:hardy} apply to $b$. With Lemma~\ref{lem:compare} and $V_a\le V_b$, for every nonempty finite $T$ and $u\in\ell_0$ vanishing on $T$,
+\begin{equation}\label{eq:hardya}
+ \sum_{i\notin T}u_i^2\frac{V_a(d_i)}{d_i^2}\le\sum_{i\notin T}u_i^2\frac{V_b(d_i)}{d_i^2}\le C_HC_f\,Q_a(u).
+\end{equation}
+If $a$ itself is nonincreasing, Lemma~\ref{lem:hardy} gives~\eqref{eq:hardya} directly.
+
+\emph{Step 2: the bound.} Let $n\ge1$. If $V_a(n)=0$, then $\eta(n)=\infty$ and there is nothing to prove, so let $V_a(n)>0$. Then $\eta(n)<\infty$ because $\varepsilon_a(r)\to0$ and $V_a(r)\ge V_a(n)$ for $r\ge n$. Let $u,v\in\ell_0$ be nonzero with supports $S,T$ at distance at least $n$. For $i\in S$, $d_i=\operatorname{dist}(i,T)\ge n$ and
+\[
+ \sum_{j\in T}a_{|i-j|}\le2A_a(d_i)\le2\eta(n)\frac{V_a(d_i)}{d_i^2}.
+\]
+By~\eqref{eq:hardya}, $\sum_{i\in S,j\in T}a_{|i-j|}u_i^2\le2C_HC_f\eta(n)Q_a(u)$, and symmetrically for $v$. The Cauchy--Schwarz inequality as in the proof of (ii) gives $|B_a(u,v)|\le2C_HC_f\eta(n)\sqrt{Q_a(u)Q_a(v)}$, and Lemma~\ref{lem:linear} with $c=0$ gives $\rho^*(n)\le2C_HC_f\eta(n)$.
+
+\emph{Step 3: greatest common divisor $q>1$.} Then $a_k=0$ unless $q\mid k$. Put $a'_m=a_{qm}$; the support of $a'$ has greatest common divisor $1$, $A_{a'}(s)=A_a(qs)$, $V_{a'}(s)=q^{-2}V_a(qs)$, and $\varepsilon_{a'}(s)=\varepsilon_a(qs)\to0$. The residue classes $Y^{(p)}_m=X_{p+qm}$, $0\le p<q$, are uncorrelated, hence independent, and each is a stationary Gaussian sequence with $c=0$ and weights $a'$. Let $u,v$ be as in Step~2 and $u^{(p)}_m=u_{p+qm}$, $v^{(p)}_m=v_{p+qm}$. Then $Q_a(u)=\sum_pQ_{a'}(u^{(p)})$, $B_a(u,v)=\sum_pB_{a'}(u^{(p)},v^{(p)})$, and the supports of $u^{(p)}$ and $v^{(p)}$ are at distance at least $s=\lceil n/q\rceil$. Since $V_{a'}(s)\ge q^{-2}V_a(n)>0$, Steps~1 and~2 applied to $a'$ give a constant $C'$ with $|B_{a'}(u^{(p)},v^{(p)})|\le C'\eta_{a'}(s)\sqrt{Q_{a'}(u^{(p)})Q_{a'}(v^{(p)})}$; summing over $p$ and applying the Cauchy--Schwarz inequality,
+\[
+ |B_a(u,v)|\le C'\eta_{a'}(s)\sqrt{Q_a(u)Q_a(v)},\qquad \eta_{a'}(s)=\sup_{s'\ge s}\varepsilon_a(qs')\le\eta_a(n),
+\]
+because $qs'\ge qs\ge n$. Lemma~\ref{lem:linear} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:char}]
+If $c>0$, Theorem~\ref{thm:main}(ii) gives $\rho^*(n)\le2A(n)/c\to0$. Let $c=0$. If $\varepsilon(r)\to0$, then $V(n)>0$ for large $n$ and Theorem~\ref{thm:main}(iii) gives $\rho^*(n)\le C\eta(n)\to0$. If $\varepsilon(r)\not\to0$, there are $\delta>0$ and $r_j\to\infty$ with $\varepsilon(r_j)\ge\delta$, and Theorem~\ref{thm:main}(i) gives $\rho^*(n)\ge2^{-15}\delta/(1+\delta)$ for every $n$. Thus (a)$\Leftrightarrow$(b), and (b)$\Leftrightarrow$(c) is Lemma~\ref{lem:sv}(b). The domain-of-attraction statement was proved in Section~\ref{sec:prelim}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rates}]
+Each of the six conditions forces $\rho^*(n)\to0$ or $\eta(n)\to0$, hence, by Corollary~\ref{cor:char}, $\varepsilon(r)\to0$; so $\eta(n)$ is finite and nonincreasing for large $n$ and $\eta(n)\to0$. The upper bound $\rho^*(n)\le C\eta(n)$ gives the implications from $\eta$ to $\rho^*$. Conversely, for $n$ so large that $\eta(64n)\le1$, Theorem~\ref{thm:main}(i) gives $\eta(64n)\le2^{16}\rho^*(n)$. For $m\ge64$ put $n=\lfloor m/64\rfloor\ge m/128$; since $\eta$ is nonincreasing, $\eta(m)\le\eta(64n)\le2^{16}\rho^*(n)$. If $\rho^*(n)\le Kn^{-\beta}$, this is at most $2^{16}K128^\beta m^{-\beta}$; if $\rho^*(n)\le K(\log n)^{-\beta}$, it is at most $2^{16}K(\log m-\log128)^{-\beta}\le2^{16+\beta}K(\log m)^{-\beta}$ for $m\ge128^2$. Finally $\eta(2^{j+6})\le2^{16}\rho^*(2^j)$ for large $j$.
+\end{proof}
+
+\section{Examples and the relation to Zhao's criterion}\label{sec:examples}
+
+\begin{lemma}\label{lem:asymp}
+Let $a\ge0$ be summable with $\varepsilon(r)\to0$. Then $f_a(\theta)\sim\theta^2V(\lfloor1/|\theta|\rfloor)$ as $\theta\to0$, and $x\mapsto V(\lfloor x\rfloor)$ is slowly varying. If $q$ is the greatest common divisor of $\{k:a_k>0\}$, the zeros of $f_a$ in $(-\pi,\pi]$ are exactly the points $2\pi j/q$, and $f_a(2\pi j/q+\theta)=f_a(\theta)$.
+\end{lemma}
+
+\begin{proof}
+The first statement is an Abelian counterpart of Pitman's Tauberian theorem~\cite[Theorem~5]{Pit68}, for $1-\hat\mu_a(\theta)=f_a(\theta)/(2\sum_ja_j)$ and the truncated second moment $V/\sum_ja_j$ of $\mu_a$; when the tail $A$ is regularly varying with index $-2$ it is contained in~\cite[Theorem~3]{Pit68}. We give the short argument, which uses only $\varepsilon(r)\to0$. Let $0<e<1$, $R=\lfloor1/|\theta|\rfloor$ and $K=\lfloor e/|\theta|\rfloor$. Since $2(1-\cos z)\ge z^2(1-z^2/12)$, $f_a(\theta)\ge(1-e^2/12)\theta^2V(K)$. As in the proof of Lemma~\ref{lem:compare}, $f_a(\theta)\le\theta^2V(R)+4A(R)\le\theta^2V(R)(1+16\varepsilon(R))$ for small $|\theta|$. For small $|\theta|$, $R\le BK$ with the integer $B=\lceil2/e\rceil$, so $V(K)/V(R)\ge V(K)/V(BK)\to1$ by Lemma~\ref{lem:sv}(b). Hence $1-e^2/12\le\liminf f_a(\theta)/(\theta^2V(R))\le\limsup f_a(\theta)/(\theta^2V(R))\le1$, and $e\downarrow0$ gives the asymptotic. Slow variation is Lemma~\ref{lem:sv}(b). Since $a_k=0$ unless $q\mid k$, $f_a$ has period $2\pi/q$, and the argument of Lemma~\ref{lem:compare} shows that its zeros are exactly the multiples of $2\pi/q$.
+\end{proof}
+
+Consequently, under the tail condition with $c=0$, the density $f$ is continuous, has finitely many zeros, and at each zero $\theta_j$ satisfies $f(\theta_j+u)\sim u^2L(1/|u|)$ with $L(x)=V(\lfloor x\rfloor)$ slowly varying. This is Zhao's condition with $k_j=1$, and Zhao's theorem~\cite[Theorem~20.3]{Zha26a} gives a second proof that the tail condition implies $\rho^*$-mixing.
+
+\begin{proof}[Proof of the spectral form of (b) stated after Corollary~\ref{cor:char}]
+Let $c=0$, $S=\sum_ja_j$, let $Y$ have law $\mu_a$, and let $H(x)=\Pb(|Y|>x)$. If $\varepsilon(r)\to0$, Lemma~\ref{lem:asymp} gives $x^2f(1/x)\sim V(\lfloor x\rfloor)$, which is slowly varying. Conversely, let $x^2f(1/x)$ be slowly varying, that is, let $1-\hat\mu_a(t)=f(t)/(2S)$ be regularly varying with index $2$ as $t\downarrow0$. Pitman's theorem~\cite[Theorem~5, case $m=2$]{Pit68} gives $W(x)\sim x^2(1-\hat\mu_a(1/x))$ as $x\to\infty$, where $W(x)=\int_0^xuH(u)\,du$; in particular $W$ is slowly varying. Since $H$ is nonincreasing, $W(x)-W(x/2)\ge\frac38x^2H(x)$, and $W(x)-W(x/2)=o(W(x))$, so $x^2H(x)=o(W(x))$. As $2W(x)=E[\min(Y^2,x^2)]=E[Y^2;|Y|\le x]+x^2H(x)$, this gives $x^2H(x)=o(E[Y^2;|Y|\le x])$. For an integer $r\ge2$ put $x=r-\frac12$; then $H(x)=A(r)/S$, $E[Y^2;|Y|\le x]=V(r-1)/S\le V(r)/S$ and $r^2\le4x^2$, so $\varepsilon(r)\le4x^2H(x)/E[Y^2;|Y|\le x]\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:examples}]
+(a) Here $V(r)=\sum_{k\le r}k^{-1}\in[\log(r+1),1+\log r]$ and, comparing with $\int_r^\infty x^{-3}dx$, $\frac1{2r^2}\le A(r)\le\frac1{r^3}+\frac1{2r^2}$, so $\frac12\le r^2A(r)\le\frac32$. Thus $\eta(n)\le\frac{3}{2\log(n+1)}$, and Theorem~\ref{thm:main}(iii) gives the upper bound. At $r=64n$, $\varepsilon(r)/(1+\varepsilon(r))=r^2A(r)/(V(r)+r^2A(r))\ge\frac12/(\log(64n)+\frac52)\ge1/(23\log(n+1))$ for $n\ge1$, and Theorem~\ref{thm:main}(i) gives the lower bound with $c_1=2^{-15}/23$.
+
+For the expansion, let $F(\theta)=\sum_{k\ge1}(1-\cos k\theta)/k^3$, so $f=2F$ and $F$ is even. The series $\sum_{k\ge1}\cos(kt)/k$ converges in $L^2(0,\pi)$ to $-\log(2\sin(t/2))$; integrating termwise twice (the series $\sum_k\sin(k\theta)/k^2$ converges uniformly) gives, for $0\le\theta\le\pi$,
+\[
+ F(\theta)=\int_0^\theta(\theta-t)\big(-\log(2\sin(t/2))\big)\,dt .
+\]
+Taking logarithms in $\sin x=x\prod_{k\ge1}(1-x^2/(k\pi)^2)$ with $x=t/2$ gives
+\[
+ -\log(2\sin(t/2))=-\log t+\sum_{m\ge1}\frac{\zeta(2m)\,t^{2m}}{m(2\pi)^{2m}}\qquad(0<t<2\pi),
+\]
+the power series converging uniformly on $[0,\pi]$; its first term is $t^2/24$. Since $\int_0^\theta(\theta-t)(-\log t)\,dt=\frac{\theta^2}2(\log\frac1\theta+\frac32)$ and $\int_0^\theta(\theta-t)t^{2m}\,dt=\theta^{2m+2}/((2m+1)(2m+2))$, integrating termwise gives, for $0<\theta\le\pi$,
+\[
+ f(\theta)=\theta^2\Big(\log\frac1\theta+\frac32\Big)+2\sum_{m\ge1}\frac{\zeta(2m)\,\theta^{2m+2}}{m(2\pi)^{2m}(2m+1)(2m+2)}=\theta^2\Big(\log\frac1\theta+\frac32\Big)+\frac{\theta^4}{144}+\frac{\theta^6}{43200}+O(\theta^8),
+\]
+and the expansion follows since $f$ is even. If $f=|P(e^{i\theta})|^2g$ with $g$ continuous and positive, then $|P(e^{i\theta})|^2\sim\kappa\theta^{2m}$ near $0$ for some $\kappa>0$ and integer $m\ge0$, and $f(\theta)/\theta^{2m}$ would have a finite positive limit; but $f(\theta)/\theta^{2m}$ tends to $0$ if $m=0$ and to $+\infty$ if $m\ge1$.
+
+(b) $A(r)\ge\int_r^\infty x^{-1-\alpha}dx=r^{-\alpha}/\alpha$ and $V(r)=\sum_{k\le r}k^{1-\alpha}\le\frac{3-\alpha}{2-\alpha}r^{2-\alpha}$ (compare with $\int_1^rx^{1-\alpha}dx$ if $\alpha>1$, and bound each term by $r^{1-\alpha}$ if $\alpha\le1$). Hence $\varepsilon(r)\ge e_\alpha=\frac{2-\alpha}{\alpha(3-\alpha)}$ for all $r$, and Theorem~\ref{thm:main}(i) gives $\rho^*(n)\ge2^{-15}e_\alpha/(1+e_\alpha)$.
+
+(c) Here $1\le V(r)\le\zeta(\alpha-1)$ and $r^{-\alpha}/\alpha\le A(r)\le r^{-1-\alpha}+r^{-\alpha}/\alpha$, so $\eta(n)\le(1+1/\alpha)n^{2-\alpha}$ and $\varepsilon(64n)\ge(64n)^{2-\alpha}/(\alpha\zeta(\alpha-1))$. Theorem~\ref{thm:main}(iii) and (i) give the two bounds, using $\varepsilon/(1+\varepsilon)\ge\varepsilon/(1+\eta(1))$.
+\end{proof}
+
+\begin{proof}[Proof of the statements in Remark~\ref{rem:dilation}]
+The bounds $\frac12\le V(r)<1$, $\varepsilon(64^j)\ge2^{-2^j}$ and $\eta(64^{j+1})\le3\cdot2^{-2^{j+1}}$ are proved in the remark. Here $\gamma(0)=2\sum_ka_k<2$.
+
+\emph{Lower bound.} In the setting of Theorem~\ref{thm:main}, let $k\ge n$, $u=\delta_0$ and $v=\delta_k$. The supports are at distance $k\ge n$, $c\|u\|^2+Q_a(u)=c\|v\|^2+Q_a(v)=\gamma(0)$ by Lemma~\ref{lem:spectral}(b), and $B_a(u,v)=a_k$. Lemma~\ref{lem:linear} gives $\rho^*(n)\ge\sup_{k\ge n}a_k/\gamma(0)$, for every weight sequence. In the example, $\rho^*(64^j)\ge64^{-2j}2^{-2^j}/\gamma(0)$, while the lower bound of Theorem~\ref{thm:main}(i) at $n=64^j$ is at most $2^{-15}\eta(64^{j+1})\le3\cdot2^{-15}2^{-2^{j+1}}$. The ratio of the two is at least $2^{2^j-12j+15}/(3\gamma(0))$, which tends to infinity.
+
+\emph{Upper bound.} Let $n=64^j$ with $j\ge1$, and let $u,v\in\ell_0$ be nonzero with supports $S,T$ at distance at least $n$. Every pair $i\in S$, $l\in T$ has $|i-l|\ge n$, and among the lags $k\ge n$ only $k=64^p$ with $p\ge j$ carry positive weight; in particular no lag in $(n,64n)$ does. Hence $B_a(u,v)=B_1+B_2$, where $B_1=a_n\sum_{(i,l)\in P}u_iv_l$ with $P=\{(i,l)\in S\times T:|i-l|=n\}$, and $B_2$ is the sum of $a_{|i-l|}u_iv_l$ over $i\in S$, $l\in T$ with $|i-l|\ge64n$.
+
+To bound $B_1$, let $(i,l)\in P$. If $l=i+n$, then $\operatorname{dist}(i+1,T)\le n-1$, so $i+1\notin S$ and $u_{i+1}=0$; we assign to $(i,l)$ the edge $\{i,i+1\}$, on which $(u_{i+1}-u_i)^2=u_i^2$. If $l=i-n$, then likewise $u_{i-1}=0$, and we assign the edge $\{i-1,i\}$, on which $(u_i-u_{i-1})^2=u_i^2$. Distinct pairs receive distinct edges: the two pairs $(i,i\pm n)$ with the same $i$ receive different edges, and an edge $\{m,m+1\}$ could be assigned both to $(m,m+n)$ and to $(m+1,m+1-n)$ only if $m,m+1\in S$, which the first assignment excludes. Hence
+\[
+ \sum_{(i,l)\in P}u_i^2\le\sum_{m\in\mathbb Z}(u_{m+1}-u_m)^2\le\frac{Q_a(u)}{a_1}.
+\]
+In the same way, if $(i,l)\in P$ and $i=l-n$ then $v_{l-1}=0$, and if $i=l+n$ then $v_{l+1}=0$, so $\sum_{(i,l)\in P}v_l^2\le Q_a(v)/a_1$. By the Cauchy--Schwarz inequality and $a_1=\frac12$,
+\[
+ |B_1|\le a_n\Big(\sum_{(i,l)\in P}u_i^2\Big)^{1/2}\Big(\sum_{(i,l)\in P}v_l^2\Big)^{1/2}\le2a_n\sqrt{Q_a(u)Q_a(v)} .
+\]
+
+To bound $B_2$, note that $a_1>0$, so the support of $(a_k)$ has greatest common divisor $1$, and $\varepsilon(r)\to0$; hence~\eqref{eq:hardya} holds, with the constant $C_HC_f$ of Step~1 of the proof of Theorem~\ref{thm:main}(iii). For $i\in S$ let $d_i=\operatorname{dist}(i,T)\ge n$. Then
+\[
+ \sum_{l\in T,\ |i-l|\ge64n}a_{|i-l|}\le2A(\max(d_i,64n)).
+\]
+If $d_i\ge64n$, the right side is $2\varepsilon(d_i)V(d_i)/d_i^2\le2\eta(64n)V(d_i)/d_i^2$. If $d_i<64n$, it is $2A(64n)=2\varepsilon(64n)V(64n)/(64n)^2\le2\eta(64n)\cdot2V(d_i)/d_i^2$, because $V(64n)<1\le2V(d_i)$. In both cases it is at most $4\eta(64n)V(d_i)/d_i^2$, so by~\eqref{eq:hardya}
+\[
+ \sum_{i\in S,\ l\in T,\ |i-l|\ge64n}a_{|i-l|}u_i^2\le4C_HC_f\,\eta(64n)\,Q_a(u),
+\]
+and symmetrically for $v$. The Cauchy--Schwarz inequality, as in the proof of Theorem~\ref{thm:main}(ii), gives $|B_2|\le4C_HC_f\,\eta(64n)\sqrt{Q_a(u)Q_a(v)}\le12C_HC_f\,2^{-2^{j+1}}\sqrt{Q_a(u)Q_a(v)}$.
+
+Since $c=0$, Lemma~\ref{lem:linear} gives $\rho^*(64^j)\le2a_{64^j}+12C_HC_f\,2^{-2^{j+1}}$. As $2^{-2^{j+1}}/a_{64^j}=2^{12j-2^j}\to0$, together with the lower bound this gives $\rho^*(64^j)\asymp64^{-2j}2^{-2^j}$. Finally $\eta(64^j)\ge\varepsilon(64^j)\ge2^{-2^j}$, so $\rho^*(64^j)/\eta(64^j)=O(64^{-2j})\to0$, and $\eta(64^{j+1})\le3\cdot2^{-2^{j+1}}$, so $\rho^*(64^j)/\eta(64^{j+1})\ge2^{2^j-12j}/(3\gamma(0))\to\infty$.
+\end{proof}
+
+\begin{remark}\label{rem:numerics}
+The following computations illustrate Proposition~\ref{prop:examples}; they give lower bounds for $\rho^*$ at single separations and prove nothing. For $r=16,64,256,1024,4096$ take $16$ consecutive blocks of length $r$, alternately assigned to $u$ and to $v$, with profile $\min(1,\max(0,8d_j/r-1))$; the supports are at distance $r/4+3$. For $a_k=k^{-1-\alpha}$ and $c=0$ the correlations $B_a(u,v)/\sqrt{Q_a(u)Q_a(v)}$ at $r=4096$ are $0.1762210$, $0.0110568$ and $1.72194\cdot10^{-5}$ for $\alpha=1,2,3$. Over $r=64,\dots,4096$ the products with $\log r$ for $\alpha=2$ lie in $[0.0919,0.0974]$ and the products with $r$ for $\alpha=3$ lie in $[0.0687,0.0707]$, consistent with the orders $1/\log n$ and $n^{-1}$ of Proposition~\ref{prop:examples}; for $\alpha=1$ the correlations increase with $r$, consistent with part~(b). The quadratic forms are evaluated with no cancellation at lags up to $1000$ (difference sums and cross sums at lags up to $1000$ are summed exactly, larger lags by a fast Fourier transform); on lags $500$--$1000$ the FFT and direct difference sums agree to relative accuracy $3\cdot10^{-15}$, and at $r=16$ they agree with the dense covariance matrix to $10^{-12}$. These numbers are produced by \texttt{code/block\_correlations.py}, with output in \texttt{data/block\_correlations.txt}. For $\theta=2^{-1},\dots,2^{-7}$, direct summation of the series for $f$ gives a normalized remainder $(f(\theta)-\theta^2(\log(1/\theta)+\frac32))/\theta^4$ that decreases from $0.006950$ to $0.006944$, in agreement with $1/144$ (the exact remainder is $1/144+\theta^2/43200+O(\theta^4)$) and, to $10^{-10}$, with the exact series in the proof of Proposition~\ref{prop:examples}(a); this is produced by \texttt{code/density\_expansion.py}, with output in \texttt{data/density\_expansion.txt}.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item\label{op:dilation} \emph{The dilation.} Remark~\ref{rem:dilation} shows that for $c=0$ under the tail condition neither $\rho^*(n)\ge\kappa\,\eta(n)$ nor $\rho^*(n)\le\kappa^{-1}\eta(64n)$ holds in general: single lags $k\in[n,64n)$ contribute terms of order $a_k$, which $\eta(64n)$ does not see and which enter $\eta(n)$ as $k^2a_k/V(k)$. Is there an explicit functional $\Theta(n)$ of $(a_k)$, for instance one combining $\eta(Cn)$ with the weights at lags in $[n,Cn)$, such that $\kappa\,\Theta(n)\le\rho^*(n)\le\kappa^{-1}\Theta(n)$ for all large $n$, with $\kappa>0$ depending on $(a_k)$? The coloring proof stops here because the cross term is collected only from lags $k\ge r$ between plateaus of different blocks, the plateaus must fill more than half of each block for the union bound over residues, and the tapers must leave gaps of length at least $n$; together these force $r\ge Kn$ for a constant $K>2$ (the proof uses $K=64$, and $K=16$ suffices). In the upper bound, the estimate $\sum_{j\in T}a_{|i-j|}\le2A(d_i)$ charges the whole tail at every point at distance $d_i\ge n$, which is wasteful when the tail mass sits at few lags. The proof for Remark~\ref{rem:dilation} in Section~\ref{sec:examples} treats the single lag $n$ separately, using that $u_{i\pm1}=0$ when $i\pm n\in T$; for a lag $k>n$ the point $i+1$ may lie in $\operatorname{supp}u$ although $i+k\in T$, and that argument stops.
+
+\item \emph{Uniform constants.} Is there an absolute constant $C$ such that $\rho^*(n)\le C\eta(n)$ for every nonincreasing summable $(a_k)$ with $c=0$ and every $n$? The constant of Theorem~\ref{thm:main}(iii) depends on the weights only through $C_V$ in~\eqref{eq:doubling}, which depends on the scale $r_0$ beyond which $V(2r)\le\sqrt2V(r)$ and on $V(r_0)/a_1$. The proof of Lemma~\ref{lem:poincare} uses~\eqref{eq:doubling} at all scales below $s$, where the tail condition gives no control; for nonincreasing weights one has only $V(2r)\le(S_2(2r)/S_2(r))V(r)<8V(r)$, since $V(2r)-V(r)\le a_r(S_2(2r)-S_2(r))$ and $V(r)\ge a_rS_2(r)$, with equality in the first inequality for $a_k=\mathbf 1_{k\le2r}$ and $S_2(2r)/S_2(r)\to8$; a doubling exponent $3$ is too large for the lower bound on the Fourier multipliers $\lambda_l$, which keeps only the lags $k\le s/l$.
+
+\item \emph{Sharp constants.} For $a_k=k^{-3}$, does $(\log n)\rho^*(n)$ converge, and what is the limit? Proposition~\ref{prop:examples}(a) gives $2^{-15}/23\le(\log(n+1))\rho^*(n)\le C_1$. The proof loses constants in the coloring (the probability $\frac14$, the plateau fraction and the Lipschitz constant $32/r$) and in the dyadic chaining of Lemma~\ref{lem:hardy}; determining a limit along these lines would require the sharp constant in a Hardy inequality of the type of Lemma~\ref{lem:hardy} with weight $\log d/d^2$, uniformly over interlaced sets, together with test sequences attaining it.
+
+\item \emph{Zeros of higher order.} Let $c=0$, $\varepsilon(r)\to0$, $m\ge1$, and let $Z$ have spectral density $|1-e^{i\theta}|^{2m}f_a(\theta)$. Since $\Var(\sum u_iZ_i)=Q_a(\Delta^mu)$ with $\Delta u_i=u_i-u_{i-1}$ and $\Delta^m$ enlarges supports by $m$, $\rho^*_Z(n)\le\rho^*_X(n-m)\le C\eta(n-m)$ for $n>m$; this is the filtering step of Zhao~\cite[(3)]{Zha26b}. In particular $Z$ is $\rho^*$-mixing, as also follows from Zhao's theorem~\cite[Theorem~20.3]{Zha26a} and Lemma~\ref{lem:asymp}. Is there a matching lower bound $\rho^*_Z(n)\ge\kappa\,\eta(Cn)/(1+\eta(Cn))$? The coloring proof stops because the test sequences for $Z$ correspond to $m$-th differences, which have vanishing moments and change sign, so the terms of the cross form no longer have a common sign.
+
+\item \emph{Random fields.} Let $X$ be a stationary Gaussian field on $\mathbb Z^d$, $d\ge2$, with $\gamma(k)\le0$ for $k\ne0$, and define $A(r)=\sum_{|k|\ge r}a_k$, $V(r)=\sum_{0<|k|\le r}|k|^2a_k$ with $a_k=-\gamma(k)$. The case $f(0)>0$ is covered by the $\mathbb Z^d$ versions of~\cite[Theorems~6.3--6.5]{Bra05} (see the comments in~\cite[Section~6.6]{Bra05}). If $f(0)=0$, is $X$ $\rho^*$-mixing (with interlaced index sets in $\mathbb Z^d$) if and only if $r^2A(r)/V(r)\to0$? The proof of Theorem~\ref{thm:main}(i) uses only the nonnegativity of the weights and a block structure, and is the natural route to necessity in $\mathbb Z^d$, with tapered cubes and constants depending on $d$. The upper bound stops at Lemma~\ref{lem:hardy}: its proof uses that the complement of $T$ is a union of intervals, each point of which is joined to its nearest point of $T$ by a dyadic chain along a line. In $\mathbb Z^d$ the complement is connected around arbitrary finite sets, and Hardy inequalities relative to a point are dimension dependent (for nearest-neighbour energies the inequality $\sum_xu_x^2/|x|^2\le CQ(u)$ fails for $d=2$), so a different argument is needed. The greatest-common-divisor reduction must also be replaced by a reduction to the lattice generated by the support of $(a_k)$.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remark~\ref{rem:numerics} in Section~\ref{sec:examples}, which compute the correlations of alternating tapered blocks and check the expansion of the spectral density in Proposition~\ref{prop:examples}(a), are in the directory \texttt{code/} accompanying this paper, and their outputs are in the directory \texttt{data/}. They use only the Python standard library.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:main}(i) for $c=0$ and (iii), Corollary~\ref{cor:char}, Proposition~\ref{prop:examples} and the numerical values of Remark~\ref{rem:numerics} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text; that agent also added Theorem~\ref{thm:main}(ii), the term $cr^2$ in (i), the converse in Lemma~\ref{lem:sv}(b), Corollary~\ref{cor:rates} and Remark~\ref{rem:dilation}, and wrote the programs in \texttt{code/}, which recompute those values; those parts were checked only in a later independent review of the whole paper. No proof assistant was used. The question is due to Bradley~\cite{Bra05}; the identification of $\rho^*$ with the linear coefficient is due to Kolmogorov and Rozanov~\cite{KR60}; the spectral criterion for Bradley's question, the coloring of blocks in its proof and the filtering inequality are due to Zhao~\cite{Zha26a,Zha26b}; the facts on nonpositive autocorrelations in Lemma~\ref{lem:spectral} are due to Do\v{s}l\'a and And\v{e}l~\cite{DA10}; and the domain-of-attraction criterion is due to Feller~\cite{Fel71}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{BGT87}
+N.~H.~Bingham, C.~M.~Goldie and J.~L.~Teugels,
+\emph{Regular Variation},
+Encyclopedia of Mathematics and its Applications~27, Cambridge University Press, Cambridge, 1987. \url{https://doi.org/10.1017/CBO9780511721434}
+
+\bibitem{Bra05}
+R.~C.~Bradley,
+\emph{Basic properties of strong mixing conditions. A survey and some open questions},
+Probab.\ Surv.\ \textbf{2} (2005), 107--144. \url{https://doi.org/10.1214/154957805100000104}; arXiv:math/0511078.
+
+\bibitem{DA10}
+\v{S}.~Do\v{s}l\'a and J.~And\v{e}l,
+\emph{Weakly stationary processes with non-positive autocorrelations},
+Kybernetika \textbf{46} (2010), no.~1, 114--124. \url{https://www.kybernetika.cz/content/2010/1/114}
+
+\bibitem{Fel71}
+W.~Feller,
+\emph{An Introduction to Probability Theory and Its Applications}, Vol.~II, 2nd ed.,
+Wiley, New York, 1971.
+
+\bibitem{HLP52}
+G.~H.~Hardy, J.~E.~Littlewood and G.~P\'olya,
+\emph{Inequalities}, 2nd ed.,
+Cambridge University Press, Cambridge, 1952.
+
+\bibitem{Jan11}
+S.~Janson,
+\emph{Stable distributions},
+preprint, 2011 (v3, 2022), arXiv:1112.0220v3.
+
+\bibitem{KR60}
+A.~N.~Kolmogorov and Yu.~A.~Rozanov,
+\emph{On strong mixing conditions for stationary Gaussian processes},
+Theory Probab.\ Appl.\ \textbf{5} (1960), 204--208. \url{https://doi.org/10.1137/1105018}
+
+\bibitem{Pit68}
+E.~J.~G.~Pitman,
+\emph{On the behaviour of the characteristic function of a probability distribution in the neighbourhood of the origin},
+J.\ Austral.\ Math.\ Soc.\ \textbf{8} (1968), no.~3, 423--443. \url{https://doi.org/10.1017/S1446788700006121}
+
+\bibitem{Zha26a}
+G.~Zhao,
+\emph{Stochastic operator algebras: intrinsic cumulant geometry},
+preprint, 2026, arXiv:2606.29292v7 (Section~18.1) and v8 (Section~20.1).
+
+\bibitem{Zha26b}
+G.~Zhao,
+\emph{Bradley's spectral mixing questions},
+preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24920217}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
